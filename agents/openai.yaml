@@ -1,0 +1,4 @@
+interface:
+  display_name: "Draw.io XML Editor"
+  short_description: "Recreate diagrams.net layouts with visual fidelity"
+  default_prompt: "Use $drawio-xml-editor to recover a layout spec and render a visually faithful diagrams.net .drawio file."

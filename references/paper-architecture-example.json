@@ -1,0 +1,178 @@
+{
+  "diagram_id": "paper-architecture-example",
+  "diagram_name": "Paper Architecture Example",
+  "canvas": {
+    "w": 2600,
+    "h": 1300,
+    "page_width": 2600,
+    "page_height": 1300
+  },
+  "style_tokens": {
+    "font_title": 34,
+    "font_title_family": "Arial",
+    "font_body": 21,
+    "font_body_family": "Arial",
+    "font_caption": 18,
+    "font_caption_family": "Arial",
+    "font_formula": 26,
+    "font_formula_family": "Times New Roman",
+    "stroke": 3,
+    "stack_dx": 26,
+    "stack_dy": -25,
+    "arrow_width": 3,
+    "palette": "cool_gray_blue",
+    "default_connector_route": "straight",
+    "centerline_tolerance": 160,
+    "title_gap": 150,
+    "body_gap": 82,
+    "caption_gap": 52,
+    "formula_gap": 48
+  },
+  "constraints": [
+    "main flow follows one centerline from input to softmax",
+    "input, conv1, conv2, conv3, gap, concat, fc, softmax read left to right",
+    "all stacks share one perspective direction and one layer offset system",
+    "gap and concat stay visually lighter than the main convolution stacks",
+    "fc is the tallest and thinnest dominant vertical bar",
+    "softmax is narrower and shorter than fc",
+    "condition branch stays visually secondary and feeds upward into concat"
+  ],
+  "nodes": [
+    {
+      "id": "input",
+      "kind": "stack_block",
+      "lane": "main",
+      "role": "primary",
+      "x": 95,
+      "y": 365,
+      "w": 120,
+      "h": 420,
+      "layers": 4,
+      "title": {"text": "Input", "anchor": "top", "gap": 170, "box_w": 220},
+      "body": {"text": "multi-channel sequence,\nB x C x L", "anchor": "top", "gap": 96, "box_w": 320}
+    },
+    {
+      "id": "conv1",
+      "kind": "stack_block",
+      "lane": "main",
+      "role": "primary",
+      "x": 485,
+      "y": 370,
+      "w": 110,
+      "h": 360,
+      "layers": 3,
+      "title": {"text": "Conv1", "anchor": "top", "gap": 165, "box_w": 200},
+      "body": {"text": "32 filters, kernel=64,\nstride=8", "anchor": "top", "gap": 96, "box_w": 320}
+    },
+    {
+      "id": "conv2",
+      "kind": "stack_block",
+      "lane": "main",
+      "role": "primary",
+      "x": 835,
+      "y": 415,
+      "w": 100,
+      "h": 300,
+      "layers": 6,
+      "title": {"text": "Conv2", "anchor": "top", "gap": 220, "box_w": 200},
+      "body": {"text": "64 filters, kernel=5,\nBN + ReLU + MaxPool", "anchor": "top", "gap": 136, "box_w": 420}
+    },
+    {
+      "id": "conv3",
+      "kind": "stack_block",
+      "lane": "main",
+      "role": "primary",
+      "x": 1228,
+      "y": 495,
+      "w": 120,
+      "h": 250,
+      "layers": 7,
+      "title": {"text": "Conv3", "anchor": "top", "gap": 240, "box_w": 200},
+      "body": {"text": "128 filters, kernel=3,\nBN + ReLU + Residual", "anchor": "top", "gap": 148, "box_w": 450}
+    },
+    {
+      "id": "gap",
+      "kind": "small_stack",
+      "lane": "main",
+      "role": "anchor",
+      "x": 1678,
+      "y": 590,
+      "w": 72,
+      "h": 88,
+      "layers": 2,
+      "title": {"text": "GAP", "anchor": "bottom", "gap": 34, "box_w": 140}
+    },
+    {
+      "id": "concat",
+      "kind": "small_stack",
+      "lane": "main",
+      "role": "anchor",
+      "x": 1915,
+      "y": 605,
+      "w": 60,
+      "h": 108,
+      "layers": 2,
+      "title": {"text": "Concat", "anchor": "bottom", "gap": 34, "box_w": 180}
+    },
+    {
+      "id": "condition_branch",
+      "kind": "flat_box",
+      "lane": "auxiliary",
+      "role": "secondary",
+      "x": 1695,
+      "y": 865,
+      "w": 220,
+      "h": 72,
+      "layers": 1,
+      "title": {"text": "Condition branch", "anchor": "bottom", "gap": 34, "box_w": 360},
+      "body": {"text": "speed/load,\nFC16 + FC16", "anchor": "bottom", "gap": 86, "box_w": 280}
+    },
+    {
+      "id": "fc",
+      "kind": "vertical_bar",
+      "lane": "main",
+      "role": "anchor",
+      "x": 2150,
+      "y": 350,
+      "w": 52,
+      "h": 560,
+      "layers": 1,
+      "title": {"text": "FC", "anchor": "top", "gap": 165, "box_w": 150},
+      "body": {"text": "128 neurons,\nReLU + Dropout", "anchor": "top", "gap": 96, "box_w": 320}
+    },
+    {
+      "id": "softmax",
+      "kind": "vertical_bar",
+      "lane": "main",
+      "role": "secondary",
+      "x": 2390,
+      "y": 425,
+      "w": 44,
+      "h": 470,
+      "layers": 1,
+      "title": {"text": "Softmax", "anchor": "top", "gap": 165, "box_w": 220},
+      "body": {"text": "fault class\nprobability", "anchor": "top", "gap": 96, "box_w": 230}
+    }
+  ],
+  "connectors": [
+    {"id": "e1", "kind": "connector_arrow", "source": "input", "target": "conv1", "route": "straight"},
+    {"id": "e2", "kind": "connector_arrow", "source": "conv1", "target": "conv2", "route": "straight"},
+    {"id": "e3", "kind": "connector_arrow", "source": "conv2", "target": "conv3", "route": "straight"},
+    {"id": "e4", "kind": "connector_arrow", "source": "conv3", "target": "gap", "route": "straight"},
+    {"id": "e5", "kind": "connector_arrow", "source": "gap", "target": "concat", "route": "straight"},
+    {"id": "e6", "kind": "connector_arrow", "source": "concat", "target": "fc", "route": "straight"},
+    {"id": "e7", "kind": "connector_arrow", "source": "fc", "target": "softmax", "route": "straight"},
+    {
+      "id": "e8",
+      "kind": "connector_arrow",
+      "source": "condition_branch",
+      "target": "concat",
+      "source_anchor": "top",
+      "target_anchor": "bottom",
+      "route": "orthogonal",
+      "waypoints": [
+        {"x": 1945, "y": 760}
+      ]
+    }
+  ]
+}
